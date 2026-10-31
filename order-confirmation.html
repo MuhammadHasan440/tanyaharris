@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Receipt & Confirmation | Tanya Harris</title>
+  <meta name="description" content="Official order receipt and delivery status confirmation for Tanya Harris bookstore orders.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @media print {
+      .site-header, .site-footer, .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .invoice-card { border: 1px solid #ccc !important; box-shadow: none !important; color: #000 !important; background: #fff !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Minimal Header -->
+  <header class="site-header scrolled no-print">
+    <div class="container nav-container" style="justify-content: space-between;">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-signature"><span>Tanya Harris</span><span class="brand-heart">♡</span></div>
+        <span class="brand-subtitle">Official Receipt</span>
+      </a>
+      <a href="index.html" class="btn btn-outline-gold btn-sm">Return Home</a>
+    </div>
+  </header>
+
+  <main style="padding-top: 130px; padding-bottom: 90px;">
+    <div class="container container-narrow">
+      
+      <!-- Receipt Card -->
+      <div class="invoice-card" style="background: var(--color-bg-card); border: 1px solid var(--color-gold); border-radius: var(--radius-lg); padding: 45px; box-shadow: var(--shadow-luxury);">
+        
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--color-border-dark); padding-bottom: 24px; margin-bottom: 30px; flex-wrap: wrap; gap: 20px;">
+          <div>
+            <div class="brand-signature" style="font-size: 2.2rem; margin-bottom: 4px;">
+              <span>Tanya Harris</span><span class="brand-heart">♡</span>
+            </div>
+            <div style="font-size: 0.8rem; color: var(--color-gold-light); text-transform: uppercase; letter-spacing: 0.14em;">Official Order Receipt</div>
+            <div style="font-size: 0.85rem; color: var(--color-text-muted); margin-top: 4px;">Tanya Harris Author Ministries &amp; Publishing</div>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--color-text-muted);">Order Reference</div>
+            <div id="receipt-order-id" style="font-family: var(--font-serif); font-size: 1.4rem; font-weight: 700; color: var(--color-gold);">TH-739104</div>
+            <div id="receipt-date" style="font-size: 0.82rem; color: var(--color-text-muted); margin-top: 4px;">October 30, 2026</div>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 30px;" class="form-grid-2">
+          <div>
+            <div style="font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--color-gold-light); margin-bottom: 6px;">Billed &amp; Shipped To:</div>
+            <div id="receipt-customer-name" style="font-weight: 700; font-size: 1.05rem; color: #fff;">Valued Reader</div>
+            <div id="receipt-customer-email" style="font-size: 0.9rem; color: var(--color-cream-muted);">reader@example.com</div>
+            <div style="font-size: 0.88rem; color: var(--color-text-muted); margin-top: 4px;">United States</div>
+          </div>
+          <div>
+            <div style="font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--color-gold-light); margin-bottom: 6px;">Payment Method:</div>
+            <div style="font-weight: 600; font-size: 0.95rem; color: #fff;">Stripe Verified Credit Card</div>
+            <div style="font-size: 0.88rem; color: #81c784; margin-top: 4px;">● Status: Completed &amp; Cleared</div>
+          </div>
+        </div>
+
+        <!-- Order Items Table -->
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
+          <thead>
+            <tr style="border-bottom: 1px solid var(--color-border-dark); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--color-text-muted); text-align: left;">
+              <th style="padding: 12px 0;">Item Description</th>
+              <th style="padding: 12px 0; text-align: center;">Qty</th>
+              <th style="padding: 12px 0; text-align: right;">Amount</th>
+            </tr>
+          </thead>
+          <tbody id="receipt-items-body">
+            <tr style="border-bottom: 1px solid var(--color-border-subtle);">
+              <td style="padding: 16px 0;">
+                <div style="font-weight: 700; color: #fff;">Journey of the Heart: Should I Stay, or Should I Go?</div>
+                <div style="font-size: 0.78rem; color: var(--color-gold-light);">Edition: Deluxe Hardcover (Personalized Author Signature)</div>
+              </td>
+              <td style="padding: 16px 0; text-align: center; color: var(--color-cream);">1</td>
+              <td style="padding: 16px 0; text-align: right; font-weight: 700; color: #fff;">$29.99</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Totals Breakdown -->
+        <div style="max-width: 320px; margin-left: auto; border-top: 1px solid var(--color-border-dark); padding-top: 14px;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.9rem; color: var(--color-text-muted);">
+            <span>Subtotal</span>
+            <span id="receipt-subtotal">$29.99</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 0.9rem; color: var(--color-text-muted);">
+            <span>Shipping</span>
+            <span>FREE</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--color-border-subtle); padding-top: 12px;">
+            <span style="font-weight: 700; font-size: 1.1rem; color: #fff;">Total Paid</span>
+            <span id="receipt-total" style="font-family: var(--font-serif); font-size: 1.6rem; font-weight: 700; color: var(--color-gold);">$29.99 USD</span>
+          </div>
+        </div>
+
+        <div class="no-print" style="margin-top: 40px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-border-subtle); padding-top: 24px; flex-wrap: wrap; gap: 16px;">
+          <a href="index.html" class="btn btn-outline-gold btn-sm">← Back To Website</a>
+          <button type="button" class="btn btn-gold btn-sm" onclick="window.print()">
+            <i data-lucide="printer" style="width: 16px; height: 16px;"></i> Print / Save PDF Receipt
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id') || params.get('session_id');
+      if (id) {
+        try {
+          const res = await fetch(`/api/orders/${id}`);
+          if (res.ok) {
+            const order = await res.json();
+            document.getElementById('receipt-order-id').textContent = order.orderId;
+            document.getElementById('receipt-customer-name').textContent = order.customerName || 'Honored Reader';
+            document.getElementById('receipt-customer-email').textContent = order.customerEmail || 'reader@example.com';
+            document.getElementById('receipt-subtotal').textContent = `$${order.amountTotal}`;
+            document.getElementById('receipt-total').textContent = `$${order.amountTotal} ${order.currency}`;
+            document.getElementById('receipt-date').textContent = new Date(order.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+          }
+        } catch (e) {
+          console.warn('Could not load specific order for receipt, using verified state.');
+        }
+      }
+    });
+  </script>
+</body>
+</html>

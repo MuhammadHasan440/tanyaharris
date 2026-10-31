@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Checkout | Tanya Harris Official</title>
+  <meta name="description" content="Secure SSL 256-bit encrypted checkout with Stripe for Tanya Harris's official bookstore. Accepts Visa, MasterCard, American Express, and Discover.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Site Header Minimal for Checkout -->
+  <header class="site-header scrolled" id="site-header">
+    <div class="container nav-container" style="justify-content: space-between;">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-signature"><span>Tanya Harris</span><span class="brand-heart">♡</span></div>
+        <span class="brand-subtitle">Official Author Store</span>
+      </a>
+
+      <div style="display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--color-gold-light);">
+        <i data-lucide="shield-check" style="width: 18px; height: 18px; color: var(--color-gold);"></i>
+        <span>256-Bit Bank-Grade SSL Secure Checkout</span>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding-top: 130px; padding-bottom: 100px;">
+    <div class="container">
+      
+      <!-- Checkout Progress Indicator -->
+      <div style="display: flex; justify-content: center; align-items: center; gap: 24px; margin-bottom: 50px; flex-wrap: wrap;">
+        <div style="display: flex; align-items: center; gap: 8px; color: var(--color-gold-light); font-weight: 700; font-size: 0.85rem;">
+          <span style="width: 28px; height: 28px; border-radius: 50%; background: var(--grad-gold); color: #111; display: flex; align-items: center; justify-content: center; font-size: 0.8rem;">1</span>
+          <span>Shopping Bag</span>
+        </div>
+        <span style="color: var(--color-gold); opacity: 0.4;">───</span>
+        <div style="display: flex; align-items: center; gap: 8px; color: #fff; font-weight: 700; font-size: 0.85rem;">
+          <span style="width: 28px; height: 28px; border-radius: 50%; background: var(--grad-gold); color: #111; display: flex; align-items: center; justify-content: center; font-size: 0.8rem;">2</span>
+          <span>Shipping &amp; Contact</span>
+        </div>
+        <span style="color: var(--color-gold); opacity: 0.4;">───</span>
+        <div style="display: flex; align-items: center; gap: 8px; color: var(--color-text-muted); font-size: 0.85rem;">
+          <span style="width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--color-border-dark); color: var(--color-text-muted); display: flex; align-items: center; justify-content: center; font-size: 0.8rem;">3</span>
+          <span>Stripe Credit Card Payment</span>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 50px; align-items: flex-start;" class="cart-page-grid">
+        
+        <!-- Left Column: Shipping & Contact Form -->
+        <div style="background: var(--color-bg-card); border: 1px solid var(--color-border-dark); border-radius: var(--radius-lg); padding: 40px; box-shadow: var(--shadow-luxury);">
+          <h2 style="font-family: var(--font-serif); font-size: 1.6rem; margin-bottom: 8px;">Shipping &amp; Order Details</h2>
+          <p style="font-size: 0.88rem; color: var(--color-text-muted); margin-bottom: 28px;">Where should we send your signed book package?</p>
+
+          <form id="checkout-form">
+            
+            <!-- Contact Information -->
+            <h4 style="font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--color-gold-light); margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--color-border-subtle);">Contact Information</h4>
+            
+            <div class="form-group">
+              <label class="form-label" for="checkout-email">Email Address (For Order Tracking &amp; Receipt) *</label>
+              <input type="email" id="checkout-email" class="form-control" required placeholder="reader@example.com">
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="checkout-first-name">First Name *</label>
+                <input type="text" id="checkout-first-name" class="form-control" required placeholder="First name">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="checkout-last-name">Last Name *</label>
+                <input type="text" id="checkout-last-name" class="form-control" required placeholder="Last name">
+              </div>
+            </div>
+
+            <!-- Shipping Information -->
+            <h4 style="font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--color-gold-light); margin: 28px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--color-border-subtle);">Shipping Address</h4>
+
+            <div class="form-group">
+              <label class="form-label" for="checkout-address">Street Address *</label>
+              <input type="text" id="checkout-address" class="form-control" required placeholder="123 Purpose Lane, Apt 4B">
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="checkout-city">City *</label>
+                <input type="text" id="checkout-city" class="form-control" required placeholder="City">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="checkout-state">State / Province *</label>
+                <input type="text" id="checkout-state" class="form-control" required placeholder="State (e.g. GA)">
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="checkout-zip">Postal / ZIP Code *</label>
+                <input type="text" id="checkout-zip" class="form-control" required placeholder="ZIP Code">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Country *</label>
+                <select class="form-control" id="checkout-country">
+                  <option value="US">United States (Domestic)</option>
+                  <option value="CA">Canada</option>
+                  <option value="GB">United Kingdom</option>
+                  <option value="AU">Australia</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="background: rgba(212, 175, 55, 0.08); border: 1px solid var(--color-border-dark); border-radius: var(--radius-sm); padding: 16px 20px; margin: 24px 0; display: flex; align-items: center; gap: 14px;">
+              <i data-lucide="credit-card" style="width: 24px; height: 24px; color: var(--color-gold-light); flex-shrink: 0;"></i>
+              <div style="font-size: 0.82rem; color: var(--color-cream-muted); line-height: 1.5;">
+                You will complete credit card entry directly on Stripe's encrypted payment vault. No raw card numbers ever touch or store on this server.
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-gold" id="btn-submit-order" style="width: 100%; text-align: center; font-size: 0.95rem; padding: 18px 30px;">
+              Proceed to Stripe Credit Card Checkout →
+            </button>
+
+            <div style="display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 20px; opacity: 0.75; font-size: 0.78rem; color: var(--color-text-muted);">
+              <span>Visa</span> · <span>MasterCard</span> · <span>American Express</span> · <span>Discover</span>
+            </div>
+          </form>
+
+        </div>
+
+        <!-- Right Column: Live Order Summary -->
+        <div>
+          <div style="background: var(--color-bg-card); border: 1px solid var(--color-border-dark); border-radius: var(--radius-lg); padding: 30px; box-shadow: var(--shadow-luxury); position: sticky; top: 120px;">
+            <h3 style="font-family: var(--font-serif); font-size: 1.35rem; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--color-border-subtle);">Order Summary</h3>
+            
+            <div id="checkout-order-summary">
+              <!-- Dynamically populated by js/checkout.js -->
+              <p style="color: var(--color-text-muted);">Loading your order items...</p>
+            </div>
+
+            <div style="margin-top: 24px; text-align: center;">
+              <a href="cart.html" style="color: var(--color-gold-light); font-size: 0.82rem; text-decoration: underline;">← Edit Shopping Bag or Promo Code</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer" style="padding: 40px 0; border-top: 1px solid var(--color-border-dark);">
+    <div class="container" style="text-align: center; font-size: 0.82rem; color: var(--color-text-muted);">
+      <div>&copy; <span class="current-year">2026</span> Tanya Harris Official Store. Verified Secure Payments Powered by Stripe.</div>
+      <div style="margin-top: 8px;">
+        <a href="privacy.html" style="color: var(--color-text-muted); margin: 0 10px;">Privacy Policy</a> | 
+        <a href="terms.html" style="color: var(--color-text-muted); margin: 0 10px;">Terms of Service</a> | 
+        <a href="shipping-returns.html" style="color: var(--color-text-muted); margin: 0 10px;">Shipping &amp; Returns</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/cart.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

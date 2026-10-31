@@ -1,0 +1,30 @@
+{
+  "cs_test_m37t7p5jyiliy9fl8uefno": {
+    "orderId": "TH-287112",
+    "stripeSessionId": "cs_test_m37t7p5jyiliy9fl8uefno",
+    "paymentIntentId": "pi_test_verified",
+    "paymentStatus": "paid",
+    "customerEmail": "reader@test.com",
+    "customerName": "Honored Reader",
+    "shippingAddress": {
+      "line1": "123 Inspiration Way",
+      "city": "Atlanta",
+      "state": "GA",
+      "postal_code": "30303",
+      "country": "US"
+    },
+    "amountTotal": "29.99",
+    "currency": "USD",
+    "createdAt": "2026-10-31T01:35:39.684Z",
+    "items": [
+      {
+        "title": "Journey of the Heart",
+        "format": "Deluxe Hardcover",
+        "quantity": 1,
+        "price": 29.99
+      }
+    ],
+    "deliveryStatus": "Processing for Fulfillment",
+    "confirmationEmailSent": true
+  }
+}

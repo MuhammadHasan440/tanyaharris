@@ -1,0 +1,16 @@
+{
+  "name": "tanya-harris-website",
+  "version": "1.0.0",
+  "description": "Premium Author & Speaker Website for Tanya Harris",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node server/server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "stripe": "^17.2.0"
+  }
+}
