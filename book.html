@@ -9,6 +9,37 @@
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
   <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .book-page-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 70px;
+      align-items: flex-start;
+    }
+    .book-sticky-col {
+      position: sticky;
+      top: 120px;
+    }
+    .book-formats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 992px) {
+      .book-page-grid {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+      .book-sticky-col {
+        position: static;
+      }
+    }
+    @media (max-width: 576px) {
+      .book-formats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -106,10 +137,10 @@
 
     <!-- Main Product Showcase -->
     <section class="container" style="padding: 90px 24px;">
-      <div style="display: grid; grid-template-columns: 1fr 1.15fr; gap: 70px; align-items: flex-start;" class="book-showcase-grid">
+      <div class="book-page-grid">
         
         <!-- Left: Book Visual & Awards -->
-        <div style="position: sticky; top: 120px;">
+        <div class="book-sticky-col">
           <div style="position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--color-border-dark); box-shadow: var(--shadow-luxury); background: #fff;">
             <img src="assets/images/book_mockup_3d.jpg" alt="Journey of the Heart Book Cover" style="width: 100%; height: auto; display: block;" id="main-product-image">
             <div style="position: absolute; top: 20px; left: 20px; background: rgba(10,10,12,0.85); backdrop-filter: blur(10px); border: 1px solid var(--color-gold); padding: 8px 14px; border-radius: 30px; font-size: 0.76rem; font-weight: 700; color: var(--color-gold-light); display: flex; align-items: center; gap: 6px;">
@@ -161,7 +192,7 @@
           <!-- Format Chooser -->
           <div style="margin-bottom: 32px;">
             <label style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--color-cream); display: block; margin-bottom: 12px; font-weight: 700;">Select Your Edition:</label>
-            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;">
+            <div class="book-formats-grid">
               
               <div class="format-pill active" data-format="Deluxe Hardcover" data-price="29.99" style="padding: 16px;">
                 <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px;">
