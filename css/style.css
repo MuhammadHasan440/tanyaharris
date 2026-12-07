@@ -336,28 +336,36 @@ h1, h2, h3, h4, h5, h6 {
    ========================================================================== */
 .site-header {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  max-width: var(--container-max);
   z-index: 1000;
-  transition: var(--transition-smooth);
-  background: transparent;
-  padding: 22px 0;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease, top 0.3s ease;
+  background: rgba(10, 10, 12, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-full);
+  padding: 12px 28px;
+  will-change: transform;
 }
 
 .site-header.scrolled {
-  background: rgba(10, 10, 12, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--color-border-dark);
-  padding: 14px 0;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  top: 10px;
+  background: rgba(10, 10, 12, 0.92);
+  border-color: rgba(212, 175, 55, 0.34);
+  padding: 10px 28px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
 }
 
-.nav-container {
+.site-header .nav-container {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding-left: 0;
+  padding-right: 0;
 }
 
 /* Brand Signature Logo */
@@ -404,7 +412,7 @@ h1, h2, h3, h4, h5, h6 {
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 24px;
 }
 
 .nav-link {
@@ -413,6 +421,7 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: var(--color-cream);
   position: relative;
   padding: 6px 0;

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Official Merch | Tanya Harris Store</title>
+  <meta name="description" content="Shop official Tanya Harris merchandise: Journey of the Heart T-Shirt ($20), Virtuous T-Shirt ($18), and Journey of the Heart Pens ($3).">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    .merch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+    .merch-card {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border-dark);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition-smooth);
+    }
+    .merch-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--color-gold);
+      box-shadow: var(--shadow-luxury), 0 0 25px rgba(212, 175, 55, 0.18);
+    }
+    .merch-media {
+      position: relative;
+      height: 300px;
+      background: #0B0A0E;
+      border-bottom: 1px solid var(--color-border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 14px;
+    }
+    .merch-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.5s ease;
+    }
+    .merch-card:hover .merch-img {
+      transform: scale(1.04);
+    }
+    .merch-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(10, 10, 12, 0.85);
+      border: 1px solid var(--color-gold);
+      color: var(--color-gold-light);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+    }
+    .merch-body {
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .merch-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .merch-title {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--color-ivory);
+    }
+    .merch-price {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--color-gold-light);
+      flex-shrink: 0;
+    }
+    .merch-desc {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+      line-height: 1.65;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+    .size-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .size-pill {
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border-dark);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--color-cream-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+    .size-pill.active,
+    .size-pill:hover {
+      border-color: var(--color-gold);
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--color-gold-light);
+    }
+    @media (max-width: 992px) {
+      .merch-grid {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-signature"><span>Tanya Harris</span><span class="brand-heart">♡</span></div>
+        <span class="brand-subtitle">Author · Speaker · Advocate</span>
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="be-lieve.html" class="nav-link">Be-Lieve</a>
+        <a href="book.html" class="nav-link">Book</a>
+        <a href="merch.html" class="nav-link active">Merch</a>
+        <a href="events.html" class="nav-link">Events</a>
+        <a href="speaking.html" class="nav-link">Speaking</a>
+        <a href="podcast.html" class="nav-link" style="display: inline-flex; align-items: center; gap: 6px;"><i data-lucide="mic" style="width: 14px; height: 14px;"></i> Podcast</a>
+        <a href="media.html" class="nav-link">Media</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="cart-toggle-btn" aria-label="Open Cart">
+          <i data-lucide="shopping-bag" style="width: 20px; height: 20px;"></i>
+          <span class="cart-badge" style="display: none;">0</span>
+        </button>
+        <button type="button" class="hamburger-btn" aria-label="Menu">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+    <div class="mobile-nav-header">
+      <div class="brand-signature" style="font-size: 2rem;"><span>Tanya Harris</span><span class="brand-heart">♡</span></div>
+      <button type="button" class="mobile-nav-close"><i data-lucide="x" style="width: 20px; height: 20px;"></i></button>
+    </div>
+    <div class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link">Home <i data-lucide="chevron-right" style="width: 18px; height: 18px;"></i></a>
+      <a href="about.html" class="mobile-nav-link">About The Author <i data-lucide="chevron-right" style="width: 18px; height: 18px;"></i></a>
+      <a href="be-lieve.html" class="mobile-nav-link">Be-Lieve Organization <i data-lucide="chevron-right" style="width: 18px; height: 18px;"></i></a>
+      <a href="book.html" class="mobile-nav-link">The Book / Store <i data-lucide="chevron-right" style="width: 18px; height: 18px;"></i></a>
+      <a href="merch.html" class="mobile-nav-link active">Official Merch <i data-lucide="chevron-right" style="width: 18px; height: 18px;"></i></a>
+      <a href="events.html" class="mobile-nav-link">Events &amp; Signings <i data-lucide="chevron-right" style="width: 18px; height: 18px;"></i></a>
+      <a href="speaking.html" class="mobile-nav-link">Speaking Inquiries <i data-lucide="chevron-right" style="width: 18px; height: 18px;"></i></a>
+      <a href="podcast.html" class="mobile-nav-link"><span style="display: inline-flex; align-items: center; gap: 8px;"><i data-lucide="mic" style="width: 18px; height: 18px;"></i> Podcast</span> <i data-lucide="chevron-right" style="width: 18px; height: 18px;"></i></a>
+      <a href="media.html" class="mobile-nav-link">Media &amp; Press <i data-lucide="chevron-right" style="width: 18px; height: 18px;"></i></a>
+      <a href="contact.html" class="mobile-nav-link">Contact <i data-lucide="chevron-right" style="width: 18px; height: 18px;"></i></a>
+      <a href="cart.html" class="mobile-nav-link">View Cart &amp; Checkout <i data-lucide="shopping-bag" style="width: 18px; height: 18px;"></i></a>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="cart-drawer-overlay"></div>
+  <aside class="cart-drawer">
+    <div class="cart-drawer-header">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <i data-lucide="shopping-bag" style="color: var(--color-gold); width: 22px; height: 22px;"></i>
+        <h3 class="cart-drawer-title">Your Reading Bag</h3>
+      </div>
+      <button type="button" class="cart-drawer-close"><i data-lucide="x" style="width: 20px; height: 20px;"></i></button>
+    </div>
+    <div class="cart-drawer-body"></div>
+    <div class="cart-drawer-footer"></div>
+  </aside>
+
+  <main>
+    <!-- Page Banner -->
+    <section class="inner-page-banner">
+      <div class="container">
+        <div class="section-tag" style="justify-content: center;">Official Merchandise</div>
+        <h1 class="banner-title">Tanya Harris Merch</h1>
+        <p class="banner-desc">
+          Carry the message of faith, healing, and living with exclamation wherever you go with official Tanya Harris apparel and keepsakes.
+        </p>
+        <div class="breadcrumb-nav">
+          <a href="index.html">Home</a>
+          <span class="separator">/</span>
+          <span>Merch</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Merch Products Grid -->
+    <section class="container" style="padding: 90px 24px;">
+      <div class="section-center" style="margin-bottom: 50px;">
+        <div class="section-tag">Shop Official Items</div>
+        <h2 class="section-title">Apparel &amp; Keepsakes</h2>
+        <p class="section-subtitle">Select your favorite pieces below and add them directly to your shopping bag.</p>
+      </div>
+
+      <div class="merch-grid">
+        <!-- Product 1: Journey Shirt ($20) -->
+        <article class="merch-card">
+          <div class="merch-media">
+            <img src="assets/images/merch_journey_shirt.jpg" alt="Journey of the Heart T-Shirt" class="merch-img">
+            <span class="merch-badge">Apparel</span>
+          </div>
+          <div class="merch-body">
+            <div class="merch-header-row">
+              <h3 class="merch-title">Journey Shirt</h3>
+              <span class="merch-price">$20.00</span>
+            </div>
+            <p class="merch-desc">
+              Classic black tee featuring the signature <em>Journey of the Heart: Should I Stay, or Should I Go?</em> cover artwork.
+            </p>
+
+            <div style="font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--color-cream); margin-bottom: 8px; font-weight: 700;">Select Size:</div>
+            <div class="size-pills" data-size-group="journey-shirt-btn">
+              <button type="button" class="size-pill" data-size="Size S">S</button>
+              <button type="button" class="size-pill active" data-size="Size M">M</button>
+              <button type="button" class="size-pill" data-size="Size L">L</button>
+              <button type="button" class="size-pill" data-size="Size XL">XL</button>
+              <button type="button" class="size-pill" data-size="Size 2XL">2XL</button>
+            </div>
+
+            <button
+              type="button"
+              id="journey-shirt-btn"
+              class="btn btn-gold"
+              style="width: 100%; text-align: center;"
+              data-add-to-cart
+              data-product-id="merch-journey-shirt"
+              data-product-title="Journey Shirt"
+              data-product-format="Size M"
+              data-product-price="20.00"
+              data-product-image="assets/images/merch_journey_shirt.jpg"
+            >
+              Add to Bag – $20.00 →
+            </button>
+          </div>
+        </article>
+
+        <!-- Product 2: Virtuous Shirt ($18) -->
+        <article class="merch-card">
+          <div class="merch-media">
+            <img src="assets/images/merch_virtuous_shirt.jpg" alt="Virtuous T-Shirt" class="merch-img">
+            <span class="merch-badge">Apparel</span>
+          </div>
+          <div class="merch-body">
+            <div class="merch-header-row">
+              <h3 class="merch-title">Virtuous Shirt</h3>
+              <span class="merch-price">$18.00</span>
+            </div>
+            <p class="merch-desc">
+              Bold black tee emblazoned with the faith-inspired <em>Virtuous</em> cross emblem—a daily reminder of strength and grace.
+            </p>
+
+            <div style="font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--color-cream); margin-bottom: 8px; font-weight: 700;">Select Size:</div>
+            <div class="size-pills" data-size-group="virtuous-shirt-btn">
+              <button type="button" class="size-pill" data-size="Size S">S</button>
+              <button type="button" class="size-pill active" data-size="Size M">M</button>
+              <button type="button" class="size-pill" data-size="Size L">L</button>
+              <button type="button" class="size-pill" data-size="Size XL">XL</button>
+              <button type="button" class="size-pill" data-size="Size 2XL">2XL</button>
+            </div>
+
+            <button
+              type="button"
+              id="virtuous-shirt-btn"
+              class="btn btn-gold"
+              style="width: 100%; text-align: center;"
+              data-add-to-cart
+              data-product-id="merch-virtuous-shirt"
+              data-product-title="Virtuous Shirt"
+              data-product-format="Size M"
+              data-product-price="18.00"
+              data-product-image="assets/images/merch_virtuous_shirt.jpg"
+            >
+              Add to Bag – $18.00 →
+            </button>
+          </div>
+        </article>
+
+        <!-- Product 3: Pens ($3) -->
+        <article class="merch-card">
+          <div class="merch-media">
+            <img src="assets/images/merch_pen.jpg" alt="Tanya Harris Journey of the Heart Pen" class="merch-img">
+            <span class="merch-badge">Keepsake</span>
+          </div>
+          <div class="merch-body">
+            <div class="merch-header-row">
+              <h3 class="merch-title">Journey of the Heart Pens</h3>
+              <span class="merch-price">$3.00</span>
+            </div>
+            <p class="merch-desc">
+              Signature white-and-burgundy click pen inscribed with <em>Tanya Harris — Journey of the Heart</em>, perfect for journaling, devotionals, and events.
+            </p>
+
+            <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 0.82rem; color: var(--color-cream-muted); margin-bottom: 20px;">
+              Includes single signature ballpoint pen ($3.00 each).
+            </div>
+
+            <button
+              type="button"
+              class="btn btn-gold"
+              style="width: 100%; text-align: center;"
+              data-add-to-cart
+              data-product-id="merch-journey-pen"
+              data-product-title="Journey of the Heart Pen"
+              data-product-format="Signature Pen"
+              data-product-price="3.00"
+              data-product-image="assets/images/merch_pen.jpg"
+            >
+              Add to Bag – $3.00 →
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Collection Showcase Section -->
+    <section style="background: #0E0D12; padding: 90px 0; border-top: 1px solid var(--color-border-dark); border-bottom: 1px solid var(--color-border-dark);">
+      <div class="container">
+        <div class="book-showcase-grid">
+          <div>
+            <div style="border-radius: 20px; overflow: hidden; border: 1px solid var(--color-border-dark); box-shadow: var(--shadow-luxury);">
+              <img src="assets/images/merch_collection.jpg" alt="Tanya Harris Official Merch Collection" style="width: 100%; height: auto; display: block;">
+            </div>
+          </div>
+
+          <div>
+            <div class="section-tag no-after">Official Collection</div>
+            <h2 class="section-title">Pair Your Merch With The Book</h2>
+            <p style="color: var(--color-cream-muted); font-size: 1.02rem; line-height: 1.8; margin-bottom: 18px;">
+              Complete your reading and event experience by pairing the <strong>Journey Shirt ($20)</strong>, <strong>Virtuous Shirt ($18)</strong>, or <strong>Journey of the Heart Pens ($3)</strong> with a signed copy of <em>Journey of the Heart: Should I Stay, or Should I Go?</em>
+            </p>
+            <p style="color: var(--color-text-muted); font-size: 0.94rem; line-height: 1.8; margin-bottom: 28px;">
+              Orders over $50 qualify for free nationwide shipping. Use promo codes at checkout or manage your bag anytime.
+            </p>
+            <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+              <a href="book.html" class="btn btn-gold">Shop The Book →</a>
+              <a href="cart.html" class="btn btn-outline-gold">View Shopping Bag</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Premium Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-info">
+          <div class="brand-signature"><span>Tanya Harris</span><span class="brand-heart">♡</span></div>
+          <p class="footer-desc">Award-winning author, speaker, advocate, and founder inspiring thousands nationwide.</p>
+          <div class="social-links">
+            <a href="https://instagram.com" class="social-link"><i data-lucide="instagram" style="width: 18px; height: 18px;"></i></a>
+            <a href="https://facebook.com" class="social-link"><i data-lucide="facebook" style="width: 18px; height: 18px;"></i></a>
+            <a href="https://youtube.com" class="social-link"><i data-lucide="youtube" style="width: 18px; height: 18px;"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Navigation</h4>
+          <ul class="footer-nav-list">
+            <li><a href="index.html" class="footer-nav-link">Home</a></li>
+            <li><a href="about.html" class="footer-nav-link">About Tanya</a></li>
+            <li><a href="book.html" class="footer-nav-link">The Book</a></li>
+            <li><a href="merch.html" class="footer-nav-link">Merch</a></li>
+            <li><a href="events.html" class="footer-nav-link">Events</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Connect</h4>
+          <ul class="footer-nav-list">
+            <li><a href="speaking.html" class="footer-nav-link">Speaking</a></li>
+            <li><a href="media.html" class="footer-nav-link">Media Kit</a></li>
+            <li><a href="contact.html" class="footer-nav-link">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Store</h4>
+          <a href="cart.html" class="btn btn-outline-gold btn-sm" style="width: 100%; text-align: center;">View Cart</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; <span class="current-year">2026</span> Tanya Harris. All Rights Reserved.</div>
+        <div class="footer-legal-links">
+          <a href="privacy.html" class="footer-nav-link">Privacy Policy</a>
+          <a href="terms.html" class="footer-nav-link">Terms</a>
+          <a href="shipping-returns.html" class="footer-nav-link">Shipping &amp; Returns</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/forms.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.size-pills').forEach(group => {
+        const targetBtnId = group.getAttribute('data-size-group');
+        const targetBtn = targetBtnId ? document.getElementById(targetBtnId) : null;
+        group.querySelectorAll('.size-pill').forEach(pill => {
+          pill.addEventListener('click', () => {
+            group.querySelectorAll('.size-pill').forEach(p => p.classList.remove('active'));
+            pill.classList.add('active');
+            if (targetBtn) {
+              targetBtn.setAttribute('data-product-format', pill.getAttribute('data-size'));
+            }
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>

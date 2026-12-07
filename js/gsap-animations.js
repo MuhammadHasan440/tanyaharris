@@ -5,33 +5,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Initialize Lenis Smooth Scrolling if present
-  if (typeof Lenis !== 'undefined') {
-    try {
-      const lenis = new Lenis({
-        duration: 1.1,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        orientation: 'vertical',
-        smoothWheel: true,
-        wheelMultiplier: 1,
-        touchMultiplier: 1.5,
-      });
-
-      if (typeof ScrollTrigger !== 'undefined') {
-        lenis.on('scroll', ScrollTrigger.update);
-      }
-
-      if (typeof gsap !== 'undefined') {
-        gsap.ticker.add((time) => {
-          lenis.raf(time * 1000);
-        });
-        gsap.ticker.lagSmoothing(0);
-      }
-    } catch (e) {
-      console.warn('Lenis notice:', e);
-    }
-  }
-
+  // Use native GPU-accelerated smooth scrolling (avoids Lenis + CSS scroll-behavior conflict/lag)
   // If GSAP is not loaded, exit cleanly — all content is naturally visible via CSS
   if (typeof gsap === 'undefined') {
     return;
@@ -122,20 +96,6 @@ document.addEventListener('DOMContentLoaded', () => {
           duration: 0.6,
           ease: 'power2.out',
           clearProps: 'all'
-        });
-      }
-
-      // Parallax on Floating Musical Elements
-      if (document.querySelector('.hero-floater')) {
-        gsap.to('.hero-floater', {
-          scrollTrigger: {
-            trigger: '.hero-section',
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 1.5
-          },
-          y: (i) => -35 * (i + 1),
-          ease: 'none'
         });
       }
 

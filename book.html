@@ -26,9 +26,12 @@
       <nav class="nav-menu">
         <a href="index.html" class="nav-link">Home</a>
         <a href="about.html" class="nav-link">About</a>
+        <a href="be-lieve.html" class="nav-link">Be-Lieve</a>
         <a href="book.html" class="nav-link active">Book</a>
+        <a href="merch.html" class="nav-link">Merch</a>
         <a href="events.html" class="nav-link">Events</a>
         <a href="speaking.html" class="nav-link">Speaking</a>
+        <a href="podcast.html" class="nav-link" style="display: inline-flex; align-items: center; gap: 6px;"><i data-lucide="mic" style="width: 14px; height: 14px;"></i> Podcast</a>
         <a href="media.html" class="nav-link">Media</a>
         <a href="contact.html" class="nav-link">Contact</a>
       </nav>
@@ -58,9 +61,12 @@
     <div class="mobile-nav-links">
       <a href="index.html" class="mobile-nav-link">Home <i data-lucide="chevron-right" style="width: 18px; height: 18px;"></i></a>
       <a href="about.html" class="mobile-nav-link">About The Author <i data-lucide="chevron-right" style="width: 18px; height: 18px;"></i></a>
+      <a href="be-lieve.html" class="mobile-nav-link">Be-Lieve Organization <i data-lucide="chevron-right" style="width: 18px; height: 18px;"></i></a>
       <a href="book.html" class="mobile-nav-link active">The Book / Store <i data-lucide="chevron-right" style="width: 18px; height: 18px;"></i></a>
+      <a href="merch.html" class="mobile-nav-link">Official Merch <i data-lucide="chevron-right" style="width: 18px; height: 18px;"></i></a>
       <a href="events.html" class="mobile-nav-link">Events &amp; Signings <i data-lucide="chevron-right" style="width: 18px; height: 18px;"></i></a>
       <a href="speaking.html" class="mobile-nav-link">Speaking Inquiries <i data-lucide="chevron-right" style="width: 18px; height: 18px;"></i></a>
+      <a href="podcast.html" class="mobile-nav-link"><span style="display: inline-flex; align-items: center; gap: 8px;"><i data-lucide="mic" style="width: 18px; height: 18px;"></i> Podcast</span> <i data-lucide="chevron-right" style="width: 18px; height: 18px;"></i></a>
       <a href="media.html" class="mobile-nav-link">Media &amp; Press <i data-lucide="chevron-right" style="width: 18px; height: 18px;"></i></a>
       <a href="contact.html" class="mobile-nav-link">Contact <i data-lucide="chevron-right" style="width: 18px; height: 18px;"></i></a>
       <a href="cart.html" class="mobile-nav-link">View Cart & Checkout <i data-lucide="shopping-bag" style="width: 18px; height: 18px;"></i></a>
@@ -104,12 +110,18 @@
         
         <!-- Left: Book Visual & Awards -->
         <div style="position: sticky; top: 120px;">
-          <div style="position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--color-border-dark); box-shadow: var(--shadow-luxury); background: #111;">
-            <img src="assets/images/book_mockup_3d.jpg" alt="Journey of the Heart 3D Book Mockup" style="width: 100%; height: auto;" id="main-product-image">
+          <div style="position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--color-border-dark); box-shadow: var(--shadow-luxury); background: #fff;">
+            <img src="assets/images/book_mockup_3d.jpg" alt="Journey of the Heart Book Cover" style="width: 100%; height: auto; display: block;" id="main-product-image">
             <div style="position: absolute; top: 20px; left: 20px; background: rgba(10,10,12,0.85); backdrop-filter: blur(10px); border: 1px solid var(--color-gold); padding: 8px 14px; border-radius: 30px; font-size: 0.76rem; font-weight: 700; color: var(--color-gold-light); display: flex; align-items: center; gap: 6px;">
               <i data-lucide="award" style="width: 14px; height: 14px; color: var(--color-gold);"></i>
               Award-Winning Release
             </div>
+          </div>
+
+          <!-- Front / Back Cover Switcher -->
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px;">
+            <button type="button" class="btn btn-gold btn-sm cover-switch-btn" data-cover-src="assets/images/book_mockup_3d.jpg" data-cover-alt="Journey of the Heart Front Cover" style="width: 100%; text-align: center;">Front Cover</button>
+            <button type="button" class="btn btn-outline-gold btn-sm cover-switch-btn" data-cover-src="assets/images/book_back_cover.jpg" data-cover-alt="Journey of the Heart Back Cover" style="width: 100%; text-align: center;">Back Cover</button>
           </div>
 
           <!-- Quick Trust Badges -->
@@ -370,5 +382,24 @@
   <script src="js/forms.js"></script>
   <script src="js/gsap-animations.js"></script>
   <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const mainImg = document.getElementById('main-product-image');
+      const switchBtns = document.querySelectorAll('.cover-switch-btn');
+      switchBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!mainImg) return;
+          mainImg.src = btn.getAttribute('data-cover-src');
+          mainImg.alt = btn.getAttribute('data-cover-alt') || 'Journey of the Heart Book Cover';
+          switchBtns.forEach(b => {
+            b.classList.remove('btn-gold');
+            b.classList.add('btn-outline-gold');
+          });
+          btn.classList.remove('btn-outline-gold');
+          btn.classList.add('btn-gold');
+        });
+      });
+    });
+  </script>
 </body>
 </html>

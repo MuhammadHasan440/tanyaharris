@@ -86,6 +86,31 @@ document.addEventListener('DOMContentLoaded', () => {
   // General Contact Form Handler
   const contactForm = document.getElementById('general-contact-form');
   if (contactForm) {
+    const subjectField = contactForm.querySelector('[name="subject"]');
+    const params = new URLSearchParams(window.location.search);
+    const inquiryParam = (params.get('inquiry') || params.get('type') || '').toLowerCase();
+    if (subjectField && inquiryParam) {
+      const paramMap = {
+        speaking: 'Speaking Engagement / Event Booking',
+        advocacy: 'Community Partnership (Be-Lieve)',
+        media: 'Podcast / Media Interview',
+        bulk: 'Book & Order Inquiry',
+        general: 'General Inquiry'
+      };
+      if (paramMap[inquiryParam]) {
+        subjectField.value = paramMap[inquiryParam];
+      }
+    }
+
+    document.querySelectorAll('[data-select-inquiry]').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const value = trigger.getAttribute('data-select-inquiry');
+        if (subjectField && value) {
+          subjectField.value = value;
+        }
+      });
+    });
+
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const feedback = document.getElementById('contact-form-feedback');
@@ -93,12 +118,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const name = contactForm.querySelector('[name="name"]')?.value.trim();
       const email = contactForm.querySelector('[name="email"]')?.value.trim();
+      const subject = contactForm.querySelector('[name="subject"]')?.value.trim();
       const message = contactForm.querySelector('[name="message"]')?.value.trim();
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-      if (!name || !email || !message) {
+      if (!name || !email || !emailPattern.test(email) || !subject || !message) {
         if (feedback) {
           feedback.className = 'form-feedback error';
-          feedback.textContent = 'Please complete your name, email, and message.';
+          feedback.textContent = 'Please provide your full name, a valid email address, a subject/type of inquiry, and your message.';
         }
         return;
       }
@@ -113,9 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (feedback) {
           feedback.className = 'form-feedback success';
-          feedback.innerHTML = `
-            <strong>Thank You, ${name}!</strong> Your message has been safely delivered to Tanya Harris's team. We appreciate your connection and will respond shortly.
-          `;
+          feedback.textContent = 'Thank you for reaching out to Tanya Harris! Your message has been received. We appreciate your interest and look forward to connecting with you.';
         }
       }, 1100);
     });

@@ -68,6 +68,24 @@ const VERIFIED_CATALOG = {
     title: 'Journey of the Heart - Exclusive Signed Collector Edition Bundle',
     format: 'Collector Bundle',
     priceInCents: 4999 // $49.99
+  },
+  'journey-shirt': {
+    id: 'merch-journey-shirt',
+    title: 'Journey of the Heart T-Shirt',
+    format: 'Apparel',
+    priceInCents: 2000 // $20.00
+  },
+  'virtuous-shirt': {
+    id: 'merch-virtuous-shirt',
+    title: 'Virtuous T-Shirt',
+    format: 'Apparel',
+    priceInCents: 1800 // $18.00
+  },
+  'journey-pen': {
+    id: 'merch-journey-pen',
+    title: 'Journey of the Heart Pen',
+    format: 'Pen',
+    priceInCents: 300 // $3.00
   }
 };
 
@@ -82,10 +100,14 @@ function validateCartItems(items) {
   const validatedLineItems = [];
 
   for (const item of items) {
+    const idKey = (item.id || '').toLowerCase();
     const formatKey = (item.format || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
     let matchedProduct = null;
 
-    if (formatKey.includes('hardcover')) matchedProduct = VERIFIED_CATALOG['hardcover'];
+    if (idKey === 'merch-journey-shirt' || formatKey.includes('journeyshirt')) matchedProduct = VERIFIED_CATALOG['journey-shirt'];
+    else if (idKey === 'merch-virtuous-shirt' || formatKey.includes('virtuousshirt')) matchedProduct = VERIFIED_CATALOG['virtuous-shirt'];
+    else if (idKey === 'merch-journey-pen' || formatKey.includes('pen')) matchedProduct = VERIFIED_CATALOG['journey-pen'];
+    else if (formatKey.includes('hardcover')) matchedProduct = VERIFIED_CATALOG['hardcover'];
     else if (formatKey.includes('paperback')) matchedProduct = VERIFIED_CATALOG['paperback'];
     else if (formatKey.includes('ebook') || formatKey.includes('digital')) matchedProduct = VERIFIED_CATALOG['ebook'];
     else if (formatKey.includes('audio')) matchedProduct = VERIFIED_CATALOG['audiobook'];
@@ -93,16 +115,17 @@ function validateCartItems(items) {
     else matchedProduct = VERIFIED_CATALOG['hardcover']; // default fallback
 
     const quantity = Math.max(1, parseInt(item.quantity, 10) || 1);
+    const displayFormat = item.format || matchedProduct.format;
 
     validatedLineItems.push({
       price_data: {
         currency: 'usd',
         product_data: {
           name: matchedProduct.title,
-          description: `Format: ${matchedProduct.format} by Tanya Harris`,
+          description: `Option: ${displayFormat} by Tanya Harris`,
           images: ['https://tanyaharris.com/assets/images/book_mockup_3d.jpg'],
           metadata: {
-            format: matchedProduct.format,
+            format: displayFormat,
             author: 'Tanya Harris'
           }
         },
