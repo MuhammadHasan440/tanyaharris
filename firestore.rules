@@ -1,0 +1,55 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.admin == true ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // Public catalog: books & merchandise
+    // Public can only read active/available products; only admins can write
+    match /books/{bookId} {
+      allow read: if resource.data.available == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /merchandise/{itemId} {
+      allow read: if resource.data.available == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Admin records: strictly restricted to admins
+    match /admins/{adminId} {
+      allow read: if isSignedIn() && request.auth.uid == adminId || isAdmin();
+      allow write: if false; // Managed via Firebase Admin SDK / Console only
+    }
+
+    // Orders: created/updated by trusted server APIs (Admin SDK) after verified Stripe webhook
+    // Admins can read/update fulfillment status; customers can only read their own order if authenticated
+    match /orders/{orderId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.customerEmail == request.auth.token.email);
+      allow create, delete: if false; // Server-side Admin SDK only
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['fulfillmentStatus', 'updatedAt']);
+    }
+
+    // Contact messages: created via server API route; only admins can read, update, delete
+    match /contactMessages/{messageId} {
+      allow read, update, delete: if isAdmin();
+      allow create: if false; // Server-side Admin SDK only (with spam & field validation)
+    }
+
+    // Site settings: public read for non-sensitive settings, admin write
+    match /settings/{settingId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}

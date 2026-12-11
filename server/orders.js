@@ -43,19 +43,19 @@ const VERIFIED_CATALOG = {
     id: 'book-hardcover',
     title: 'Journey of the Heart: Should I Stay, or Should I Go? (Deluxe Hardcover)',
     format: 'Hardcover',
-    priceInCents: 2999 // $29.99
+    priceInCents: 3895 // $38.95
   },
   'paperback': {
     id: 'book-paperback',
     title: 'Journey of the Heart: Should I Stay, or Should I Go? (Paperback Edition)',
     format: 'Paperback',
-    priceInCents: 1999 // $19.99
+    priceInCents: 2295 // $22.95
   },
   'ebook': {
     id: 'book-ebook',
     title: 'Journey of the Heart: Should I Stay, or Should I Go? (Digital Edition - ePub & PDF)',
     format: 'eBook (Digital)',
-    priceInCents: 1299 // $12.99
+    priceInCents: 999 // $9.99
   },
   'audiobook': {
     id: 'book-audiobook',
@@ -71,21 +71,33 @@ const VERIFIED_CATALOG = {
   },
   'journey-shirt': {
     id: 'merch-journey-shirt',
-    title: 'Journey of the Heart T-Shirt',
+    title: 'Journey of the Heart T-Shirt (Black)',
     format: 'Apparel',
-    priceInCents: 2000 // $20.00
+    priceInCents: 2500 // $25.00
   },
   'virtuous-shirt': {
     id: 'merch-virtuous-shirt',
-    title: 'Virtuous T-Shirt',
+    title: 'Virtuous T-Shirt (Black)',
     format: 'Apparel',
-    priceInCents: 1800 // $18.00
+    priceInCents: 2500 // $25.00
+  },
+  'believe-shirt': {
+    id: 'merch-believe-shirt',
+    title: 'Be-Lieve T-Shirt (The Trevon Harris Organization)',
+    format: 'Apparel',
+    priceInCents: 2500 // $25.00
   },
   'journey-pen': {
     id: 'merch-journey-pen',
-    title: 'Journey of the Heart Pen',
-    format: 'Pen',
-    priceInCents: 300 // $3.00
+    title: 'Journey of the Heart Signature Pen',
+    format: 'Signature Pen',
+    priceInCents: 500 // $5.00
+  },
+  'journey-bookmark': {
+    id: 'merch-journey-bookmark',
+    title: 'Journey of the Heart Bookmark',
+    format: 'Bookmark',
+    priceInCents: 500 // $5.00
   }
 };
 
@@ -106,7 +118,9 @@ function validateCartItems(items) {
 
     if (idKey === 'merch-journey-shirt' || formatKey.includes('journeyshirt')) matchedProduct = VERIFIED_CATALOG['journey-shirt'];
     else if (idKey === 'merch-virtuous-shirt' || formatKey.includes('virtuousshirt')) matchedProduct = VERIFIED_CATALOG['virtuous-shirt'];
+    else if (idKey === 'merch-believe-shirt' || formatKey.includes('believeshirt')) matchedProduct = VERIFIED_CATALOG['believe-shirt'];
     else if (idKey === 'merch-journey-pen' || formatKey.includes('pen')) matchedProduct = VERIFIED_CATALOG['journey-pen'];
+    else if (idKey === 'merch-journey-bookmark' || formatKey.includes('bookmark')) matchedProduct = VERIFIED_CATALOG['journey-bookmark'];
     else if (formatKey.includes('hardcover')) matchedProduct = VERIFIED_CATALOG['hardcover'];
     else if (formatKey.includes('paperback')) matchedProduct = VERIFIED_CATALOG['paperback'];
     else if (formatKey.includes('ebook') || formatKey.includes('digital')) matchedProduct = VERIFIED_CATALOG['ebook'];

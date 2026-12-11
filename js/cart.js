@@ -475,15 +475,32 @@ class CartManager {
       if (e.key === 'Escape') this.closeDrawer();
     });
 
-    // Handle book format add to cart buttons
+    // Handle book format & merch add to cart buttons
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-add-to-cart]');
       if (btn) {
         e.preventDefault();
+        const sizeSelectId = btn.getAttribute('data-requires-size');
+        let format = btn.getAttribute('data-product-format') || 'Hardcover';
+
+        if (sizeSelectId) {
+          const selectEl = document.getElementById(sizeSelectId);
+          const selectedSize = selectEl ? selectEl.value.trim() : '';
+          if (!selectedSize) {
+            this.showNotification('Please select a T-shirt size (S, M, L, XL, XXL) before adding to your bag.');
+            if (selectEl) {
+              selectEl.focus();
+              selectEl.style.borderColor = '#ef5350';
+            }
+            return;
+          }
+          if (selectEl) selectEl.style.borderColor = '';
+          format = `Size ${selectedSize}`;
+        }
+
         const id = btn.getAttribute('data-product-id') || 'book-journey-heart';
         const title = btn.getAttribute('data-product-title') || 'Journey of the Heart: Should I Stay, or Should I Go?';
-        const format = btn.getAttribute('data-product-format') || 'Hardcover';
-        const price = parseFloat(btn.getAttribute('data-product-price') || 29.99);
+        const price = parseFloat(btn.getAttribute('data-product-price') || 38.95);
         const image = btn.getAttribute('data-product-image') || 'assets/images/book_mockup_3d.jpg';
 
         this.addItem({ id, title, format, price, image, quantity: 1 });
