@@ -52,24 +52,44 @@ export default function AboutPage() {
           </div>
 
           <div>
-            <div className="section-tag no-after">Her Personal Story</div>
+            <div className="section-tag no-after">Turning Pain Into Purpose</div>
             <h2 className="section-title">My Story</h2>
             <p style={{ color: "var(--color-cream-muted)", fontSize: "1.05rem", lineHeight: 1.85, marginBottom: "18px" }}>
-              <strong>Tanya Harris</strong> is a woman of faith, strength, resilience, and determination. Through her personal experiences and powerful testimony, she has become a voice of encouragement for individuals navigating difficult seasons of life.
+              My story is not just about me. It is also about my two sons, <strong>Tye</strong> and <strong>Trevon</strong>, my family, and the unwavering faith in God that has carried me through some of the most difficult seasons of my life.
             </p>
-            <p style={{ color: "var(--color-text-muted)", fontSize: "0.98rem", lineHeight: 1.8, marginBottom: "18px" }}>
-              Her message centers on <strong>healing, self-worth, personal growth, and the power of choosing a new direction</strong>.
-            </p>
-            <p style={{ color: "var(--color-text-muted)", fontSize: "0.98rem", lineHeight: 1.8, marginBottom: "18px" }}>
-              As an author, speaker, and advocate, Tanya uses her platform to inspire others to move beyond their circumstances, rediscover their inner strength, and recognize that their past does not have to determine their future.
-            </p>
-            <p style={{ color: "var(--color-cream-muted)", fontSize: "1rem", lineHeight: 1.8, marginBottom: "24px" }}>
-              She believes that everyone deserves the opportunity to heal, grow, and live a meaningful life with confidence and purpose.
+            <p style={{ color: "var(--color-text-muted)", fontSize: "0.98rem", lineHeight: 1.8, marginBottom: "16px" }}>
+              For 20 years, I was in an abusive marriage. Many people associate abuse with physical scars, but I believe some of the deepest bruises are the ones on your heart that no one can see. There came a point in my life when I realized I needed to do three things:
             </p>
 
-            <div style={{ borderLeft: "3px solid var(--color-gold)", paddingLeft: "20px", marginTop: "28px" }}>
-              <p style={{ fontFamily: "var(--font-serif)", fontSize: "1.2rem", fontStyle: "italic", color: "var(--color-gold-light)" }}>
-                &quot;Stop living with questions—start living with exclamations.&quot;
+            <ul style={{ display: "flex", flexDirection: "column", gap: "10px", marginBottom: "18px" }}>
+              {[
+                "Make a decision.",
+                "Listen to the guidance of God.",
+                "Act on it DO IT!",
+              ].map((step) => (
+                <li key={step} style={{ display: "flex", alignItems: "flex-start", gap: "12px", color: "var(--color-ivory)", fontSize: "0.98rem", fontWeight: 600 }}>
+                  <CheckCircle2 size={18} style={{ color: "var(--color-gold)", flexShrink: 0, marginTop: "3px" }} />
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ul>
+
+            <p style={{ color: "var(--color-cream-muted)", fontSize: "1rem", lineHeight: 1.8, marginBottom: "18px" }}>
+              In doing so, I rediscovered who Tanya was. I became a stronger woman, a better mother, and a voice for others.
+            </p>
+            <p style={{ color: "var(--color-text-muted)", fontSize: "0.98rem", lineHeight: 1.8, marginBottom: "18px" }}>
+              Through my personal experiences, including raising a son with autism and experiencing the heartbreaking loss of my beloved son Trevon, I found a greater purpose. Today, I stand as an advocate for domestic violence survivors, individuals with disabilities, youth empowerment, and families navigating the loss of a loved one. My journey has taught me that healing is possible, faith is powerful, and our circumstances do not have to define our future.
+            </p>
+            <p style={{ color: "var(--color-cream-muted)", fontSize: "1rem", lineHeight: 1.8, marginBottom: "22px" }}>
+              I am an award-winning author, inspirational speaker, advocate, and, most importantly, a mother and a woman of God.
+            </p>
+
+            <div style={{ borderLeft: "3px solid var(--color-gold)", paddingLeft: "20px", marginTop: "24px" }}>
+              <p style={{ fontFamily: "var(--font-serif)", fontSize: "1.15rem", fontStyle: "italic", color: "var(--color-cream-muted)", marginBottom: "6px" }}>
+                My story is still being written, but I am no longer living my life with questions.
+              </p>
+              <p style={{ fontFamily: "var(--font-serif)", fontSize: "1.25rem", fontWeight: 700, color: "var(--color-gold-light)" }}>
+                I am now living in my EXCLAMATION!
               </p>
               <div style={{ fontFamily: "var(--font-script)", fontSize: "1.8rem", color: "var(--color-burgundy-light)", marginTop: "8px" }}>Tanya Harris ♡</div>
             </div>

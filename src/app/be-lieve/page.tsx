@@ -34,7 +34,7 @@ export default function BeLievePage() {
 
             <div style={{ position: "relative" }}>
               <div style={{ borderRadius: "20px", overflow: "hidden", border: "1px solid var(--color-border-dark)", boxShadow: "var(--shadow-luxury)" }}>
-                <img src="/assets/images/believe_group_photo.jpg" alt="The Trevon Harris Organization Be-Lieve Team" style={{ width: "100%", height: "auto", display: "block" }} />
+                <img src="/assets/images/trevon_basketball_flyer.jpg" alt="Trevon Harris 3-on-3 Basketball Tournament — A Celebration of Life" style={{ width: "100%", height: "auto", display: "block" }} />
               </div>
               <div style={{ position: "absolute", top: "-12px", left: "-12px", right: "12px", bottom: "12px", border: "1px solid var(--color-gold)", borderRadius: "24px", opacity: 0.35, pointerEvents: "none" }} />
             </div>
@@ -158,7 +158,7 @@ export default function BeLievePage() {
 
           <article className="experience-card">
             <div className="experience-media" style={{ height: "250px" }}>
-              <img src="/assets/images/believe_group_photo.jpg" alt="Organization Members and Volunteers" className="experience-img" style={{ objectPosition: "center 20%" }} />
+              <img src="/assets/images/believe_members_volunteers.jpg" alt="Organization Members and Volunteers" className="experience-img" style={{ objectPosition: "center 15%" }} />
               <div className="experience-media-overlay" />
             </div>
             <div className="experience-body">

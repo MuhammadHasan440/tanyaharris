@@ -63,7 +63,7 @@ export const DEFAULT_BOOKS: BookProduct[] = [
     subtitle: "Audiobook on Audible",
     format: "Audiobook",
     description:
-      "Narrated by author Tanya Harris. Listen directly on Audible.",
+      "5⭐️ Audible Narrated by Shaunte N. Listen directly on Audible.",
     price: 0,
     coverImage: "/assets/images/book_mockup_3d.jpg",
     available: true,

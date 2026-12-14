@@ -191,7 +191,11 @@ export default function BookPage() {
                         <span className="format-name">{book.format}</span>
                         <span className="format-price" style={{ fontSize: "0.9rem" }}>Audible ↗</span>
                       </div>
-                      <div style={{ fontSize: "0.75rem", color: "var(--color-text-muted)" }}>{book.description}</div>
+                      <div style={{ fontSize: "0.75rem", color: "var(--color-text-muted)" }}>
+                        {book.id === "book-audiobook" && book.description.includes("Tanya Harris")
+                          ? "5⭐️ Audible Narrated by Shaunte N. Listen directly on Audible."
+                          : book.description}
+                      </div>
                     </a>
                   ) : (
                     <button
