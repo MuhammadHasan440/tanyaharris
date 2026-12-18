@@ -450,47 +450,89 @@ export default function HomePage() {
             <div className="section-tag">Reader Reflections</div>
             <h2 className="section-title">Words From Touched Hearts</h2>
             <p className="section-subtitle">
-              Heartfelt stories and reflections from readers and attendees whose lives were re-anchored in purpose.
+              Heartfelt stories and reflections from readers, loved ones, and attendees whose lives were re-anchored in purpose.
             </p>
           </div>
+        </div>
 
-          <div className="testimonials-grid">
-            {[
-              {
-                initials: "CR",
-                name: "Clarissa Reynolds",
-                role: "Ministry Leader & Reader",
-                quote:
-                  '"Tanya’s words felt like a warm hand pulling me out of a 5-year season of indecision. Journey of the Heart is honest, healing, and deeply transformative."',
-              },
-              {
-                initials: "DJ",
-                name: "Dr. Denise Jenkins",
-                role: "Conference Organizer",
-                quote:
-                  '"Her keynote presentation brought our entire auditorium to their feet. Tanya speaks with a rare authority born of faith, grace, and lived truth."',
-              },
-              {
-                initials: "MT",
-                name: "Marcus Thompson",
-                role: "Community Director",
-                quote:
-                  '"The way Tanya blends music, storytelling, and spiritual discernment makes every event unforgettable. Truly a voice for this generation."',
-              },
-            ].map((t) => (
-              <div key={t.name} className="testimonial-card">
-                <div className="quote-mark">“</div>
-                <p className="testimonial-body">{t.quote}</p>
-                <div className="testimonial-meta">
-                  <div className="testimonial-avatar">{t.initials}</div>
-                  <div>
-                    <div className="testimonial-name">{t.name}</div>
-                    <div className="testimonial-role">{t.role}</div>
+        <div className="testimonials-marquee" aria-label="Reader testimonials carousel">
+          <div className="testimonials-marquee-track">
+            {[0, 1].map((dupIndex) =>
+              [
+                {
+                  initials: "BM",
+                  name: "Bobby Lee Myles",
+                  role: "",
+                  paragraphs: [
+                    "“On the surface, this book is just a documentation of a woman’s struggle with betrayal, the knowledge of her trust in God. Looking deeper it speaks to women of all nations, who are women of character, Grace and maturity. It teaches the life, the death and the resurrection of a strong woman whose love cannot be compromised nor destroyed.”",
+                  ],
+                  scripture: "",
+                },
+                {
+                  initials: "BH",
+                  name: "Dr. Brenda Harper",
+                  role: "Apostle & Aunt",
+                  paragraphs: [
+                    "“In her book, Journey of the Heart, Tanya eloquently demonstrates extraordinary courage, resilience, and transparency as she shares how she reclaimed her personal strength in the midst of life’s challenges. Having personally witnessed her strength through her pain, I can confidently say that she is truly a trailblazer for women, inspiring them to rise above adversity, embrace their inner strength, and courageously reclaim their lives.”",
+                  ],
+                  scripture: "“Strength and honour are her clothing; and she shall rejoice in time to come.” — Proverbs 31:25 (KJV)",
+                },
+                {
+                  initials: "CC",
+                  name: "Carrie Collins",
+                  role: "Writer & Friend",
+                  paragraphs: [
+                    "“Tanya is a prolific writer. She captures your attention with the honesty of her writing. I love the music interwoven in the storyline.”",
+                  ],
+                  scripture: "",
+                },
+                {
+                  initials: "JM",
+                  name: "Joseph and Dr. Linda Morgan",
+                  role: "Proud Parents | Married 56 Years",
+                  paragraphs: [
+                    "“Our daughter Tanya’s story reminds us how love can cover the pain experienced by her children and parents. What courage and selflessness it takes to endure painful abuse, trust in God, and now witness Him reward her for sharing her testimony. Through God’s Word and the powerful testimony shared in her book, readers are reminded that they, too, can overcome.",
+                    "Thank you, Tanya, for your unconditional love for us. We are so proud of you.”",
+                  ],
+                  scripture: "",
+                },
+                {
+                  initials: "CH",
+                  name: "Christine Hall",
+                  role: "",
+                  paragraphs: [
+                    "“Tanya is such a strong and phenomenal woman. From experiencing the loss of a child to enduring an abusive marriage, her strength, resilience, and the love she has for her child are truly inspiring. Her Book Signing Experience was absolutely fantastic, and her story is a powerful testimony.”",
+                  ],
+                  scripture: "",
+                },
+              ].map((t) => (
+                <div
+                  key={`${dupIndex}-${t.name}`}
+                  className="testimonial-card"
+                  aria-hidden={dupIndex === 1 ? true : undefined}
+                >
+                  <div className="quote-mark">“</div>
+                  <div className="testimonial-body">
+                    {t.paragraphs.map((p, idx) => (
+                      <p key={idx}>{p}</p>
+                    ))}
+                    {t.scripture && <p className="testimonial-scripture">{t.scripture}</p>}
+                  </div>
+                  <div className="testimonial-meta">
+                    <div className="testimonial-avatar">{t.initials}</div>
+                    <div>
+                      <div className="testimonial-name">{t.name}</div>
+                      {t.role && <div className="testimonial-role">{t.role}</div>}
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))
+            )}
           </div>
+        </div>
+
+        <div className="container">
+          <p className="testimonials-marquee-hint">Hover over any reflection to pause &amp; read</p>
         </div>
       </section>
 

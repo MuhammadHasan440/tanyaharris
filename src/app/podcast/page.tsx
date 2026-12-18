@@ -1,9 +1,12 @@
 import React from "react";
 import Link from "next/link";
-import { Play, PlayCircle } from "lucide-react";
+import { Play, PlayCircle, Headphones } from "lucide-react";
 
 const EPISODE_URL =
   "https://zondratv.com/play/0_ljbboxio/tbs-s02e03-journey-of-the-heart-should-i-stay-or-should-i-go";
+
+const APPLE_PODCAST_URL =
+  "https://podcasts.apple.com/us/podcast/should-i-stay-or-should-i-go/id1811180785?i=1000780938920";
 
 export default function PodcastPage() {
   return (
@@ -112,6 +115,100 @@ export default function PodcastPage() {
             <p style={{ fontSize: "0.92rem", color: "var(--color-text-muted)", marginTop: "14px" }}>
               Watch the Full Episode on Zondra ZTV.
             </p>
+          </div>
+        </div>
+
+        {/* Second Featured Podcast Episode — Apple Podcasts */}
+        <div
+          style={{
+            background: "var(--color-bg-card)",
+            border: "1px solid var(--color-border-dark)",
+            borderRadius: "var(--radius-lg)",
+            padding: "44px",
+            boxShadow: "var(--shadow-luxury)",
+            maxWidth: "960px",
+            margin: "48px auto 0",
+          }}
+        >
+          <div className="book-showcase-grid" style={{ gap: "40px", alignItems: "center" }}>
+            <a
+              href={APPLE_PODCAST_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: "block",
+                position: "relative",
+                borderRadius: "var(--radius-md)",
+                overflow: "hidden",
+                border: "1px solid var(--color-border-dark)",
+                background: "#000",
+                boxShadow: "var(--shadow-card)",
+              }}
+            >
+              <img
+                src="/assets/images/podcast_heal_hustle_repeat.jpg"
+                alt="Heal. Hustle. Repeat. Podcast with Kiana — Should I Stay or Should I Go?"
+                style={{ width: "100%", height: "auto", display: "block" }}
+              />
+            </a>
+
+            <div>
+              <div className="section-tag no-after" style={{ marginBottom: "14px" }}>
+                Featured Podcast Episode
+              </div>
+              <div
+                style={{
+                  fontSize: "0.85rem",
+                  fontWeight: 700,
+                  letterSpacing: "0.14em",
+                  textTransform: "uppercase",
+                  color: "var(--color-gold)",
+                  marginBottom: "10px",
+                }}
+              >
+                Heal. Hustle. Repeat. Podcast · With Kiana
+              </div>
+              <h2
+                className="section-title"
+                style={{ fontSize: "clamp(1.7rem, 3vw, 2.3rem)", marginBottom: "16px" }}
+              >
+                Should I Stay or Should I Go?
+              </h2>
+              <p
+                style={{
+                  color: "var(--color-cream-muted)",
+                  fontSize: "1rem",
+                  lineHeight: 1.8,
+                  marginBottom: "14px",
+                }}
+              >
+                Join host Kiana and Tanya Harris for an honest, empowering conversation about navigating life&apos;s crossroads, healing through faith, rebuilding after loss, and transforming pain into purpose.
+              </p>
+              <p
+                style={{
+                  color: "var(--color-text-muted)",
+                  fontSize: "0.94rem",
+                  lineHeight: 1.7,
+                  marginBottom: "28px",
+                  fontStyle: "italic",
+                }}
+              >
+                &ldquo;Empowering women to heal &amp; create the life they deserve.&rdquo;
+              </p>
+
+              <a
+                href={APPLE_PODCAST_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-gold"
+              >
+                <Headphones size={18} />
+                LISTEN ON APPLE PODCASTS
+              </a>
+              <p style={{ fontSize: "0.9rem", color: "var(--color-text-muted)", marginTop: "14px" }}>
+                Available now on Apple Podcasts.
+              </p>
+            </div>
           </div>
         </div>
       </section>

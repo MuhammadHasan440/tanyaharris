@@ -119,7 +119,8 @@
     height: 600px;
   }
 
-  .experiences-grid {
+  .experiences-grid,
+  .bhm-events-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -215,6 +216,11 @@
     grid-template-columns: 1fr;
   }
 
+  .testimonials-marquee-track .testimonial-card {
+    flex: 0 0 370px;
+    width: 370px;
+  }
+
   .event-row {
     grid-template-columns: 1fr;
     text-align: center;
@@ -301,6 +307,21 @@
     grid-template-columns: 1fr;
   }
 
+  .testimonials-marquee {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+  }
+
+  .testimonials-marquee-track {
+    gap: 18px;
+  }
+
+  .testimonials-marquee-track .testimonial-card {
+    flex: 0 0 305px;
+    width: 305px;
+    padding: 26px 22px;
+  }
+
   .newsletter-form {
     flex-direction: column;
   }
@@ -331,6 +352,36 @@
   .floating-review-bubble {
     position: static;
     margin-top: 20px;
+    max-width: 100%;
+  }
+
+  .bhm-shell-inner {
+    padding: 36px 20px 32px;
+  }
+
+  .bhm-events-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .bhm-footer-panel {
+    padding: 22px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .bhm-register-wrap {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .bhm-register-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .bhm-register-note {
+    text-align: left;
     max-width: 100%;
   }
 }
