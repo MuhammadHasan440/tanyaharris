@@ -217,8 +217,8 @@
   }
 
   .testimonials-marquee-track .testimonial-card {
-    flex: 0 0 370px;
-    width: 370px;
+    flex: 0 0 330px;
+    width: 330px;
   }
 
   .event-row {
@@ -313,13 +313,13 @@
   }
 
   .testimonials-marquee-track {
-    gap: 18px;
+    gap: 14px;
   }
 
   .testimonials-marquee-track .testimonial-card {
-    flex: 0 0 305px;
-    width: 305px;
-    padding: 26px 22px;
+    flex: 0 0 285px;
+    width: 285px;
+    padding: 18px 16px 16px;
   }
 
   .newsletter-form {
